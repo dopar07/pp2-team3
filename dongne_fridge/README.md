@@ -63,14 +63,27 @@ dongne_fridge/
 └── data/            # 실행 시 자동 생성 (users.json, items.json, orders.json)
 ```
 
-## 역할 분담 예시 (4명 기준)
+## 팀원과 역할
 
-| 담당 | 파일 | 내용 |
-|---|---|---|
-| 팀원 A (팀장) | `models.py`, `storage.py`, `main.py` | 데이터 구조, 파일 저장, GitHub 관리 |
-| 팀원 B | `gui_login.py`, `gui_main.py`, `gui_app.py` | 로그인·회원가입, 메인 화면, 스타일 |
-| 팀원 C | `gui_market.py`, `location.py` | 장터 검색·주문, 거리·배달비 |
-| 팀원 D | `gui_sell.py`, `gui_map.py`, `gui_mypage.py` | 판매자 기능, 지도, 통계 |
+| 이름 | GitHub | 역할 | 담당 파일 | 맡은 기능 |
+|---|---|---|---|---|
+| **이찬민** (팀장) | `dopar07` | 데이터·저장, GitHub 관리 | `models.py`, `storage.py`, `main.py` | 회원·상품·주문 데이터 구조, JSON 저장/불러오기, 회원가입 검증, 검색·정렬, 주문·취소·재고 처리, 통계·CSV, PR 리뷰·병합 |
+| **이우성** | `woosung881` | 로그인·메인 화면 | `gui_app.py`, `gui_login.py`, `gui_main.py` | 최상위 창과 공통 스타일, 로그인·회원가입 화면, 상단 바(동네 변경)와 탭 구성 |
+| **신재중** | `pcshin1272-sys` | 장터·위치 | `gui_market.py`, `location.py` | 동네 장터 검색·필터·반경, 상품 상세·주문·찜·신고 창, 동네 좌표·거리(하버사인)·배달비 계산 |
+| **이서준** | `seojun5402` | 판매·지도·마이페이지 | `gui_sell.py`, `gui_map.py`, `gui_mypage.py` | 상품 등록·판매 관리, Canvas 동네 지도, 환경 기여도 통계·막대그래프, 주문 내역·취소·CSV |
+
+### Pull Request 기록
+
+| PR | 브랜치 | 올린 사람 | 내용 |
+|---|---|---|---|
+| #1 | `신재중` | 신재중 | 첫 브랜치·PR 연습 |
+| #2 | `feature/data` | 이찬민 | `models.py`, `storage.py`, `main.py` 추가, 버그 2개 수정 |
+| #3 | `woosungcode` | 이우성 | `gui_app.py`, `gui_login.py`, `gui_main.py` 추가 |
+| #4 | `seojuncode` | 이서준 | `gui_sell.py`, `gui_map.py`, `gui_mypage.py` 추가 |
+| #5 | `jeajoongcode` | 신재중 | `gui_market.py`, `location.py` 추가 |
+| #6 | `fix/cleanup-preview` | 이찬민 | 테스트용 print 삭제, 할인율 미리보기 수정, 파일별 담당 팀원 표기 |
+| #7 | `chanmincode` | 이찬민 | 이찬민코드최종수정 (AI 사용 표기) |
+| #8 | `우성코드최종수정` | 이우성 | 이우성코드최종수정 (AI 사용 표기) |
 
 ## 개발 일정 예시
 
@@ -83,9 +96,10 @@ dongne_fridge/
 
 ## 형상관리 (GitHub)
 
-1. 팀장이 GitHub 저장소를 만들고 팀원을 Collaborator로 초대합니다.
-2. 팀원은 `git checkout -b feature/기능이름`으로 브랜치를 만들어 작업합니다.
+1. 팀장(이찬민)이 GitHub 저장소를 만들고 팀원을 Collaborator로 초대합니다.
+2. 팀원은 `main`에 바로 push하지 않고, `git checkout -b 이름코드최종수정`처럼 각자 브랜치를 만들어 작업합니다.
 3. 작업이 끝나면 push하고 Pull Request를 올립니다. 팀장이 리뷰한 뒤 `main`에 병합합니다.
+4. 다른 팀원의 PR이 병합되면 `git pull`로 최신 `main`을 받은 뒤 다음 작업을 시작합니다.
 
 ## 앞으로 확장할 수 있는 기능 (선택 과제)
 
@@ -95,5 +109,5 @@ dongne_fridge/
 
 ## AI 사용 표기
 
-과제 규정에 따라 AI가 생성한 모든 파일 맨 위에 AI 종류, 사용 목적, 프롬프트, 사용한 사람, 날짜를 주석으로 적었습니다.
+과제 규정에 따라 AI를 사용한 모든 파일 맨 위에 AI 종류, 사용 목적, 프롬프트, 사용한 사람, 날짜, 범위, 담당 팀원을 주석으로 적었습니다.
 팀원이 코드를 고치면 그 주석 아래에 `수정: 이름, 날짜, 내용`을 덧붙여 주세요.
