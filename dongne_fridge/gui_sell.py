@@ -7,7 +7,9 @@
 # - 사용한 사람: 이찬민
 # - 날짜       : 2026-11-07
 # - 범위       : 이 파일 전체 (AI 생성 후 팀원 검토/수정 필요)
+# - 담당 팀원  : seojun5402 (PR #4)
 # ============================================================
+# 수정: 이찬민 (Claude Code 사용), 2026-11-30, 할인율 미리보기가 쉼표 들어간 가격(5,000)도 계산하도록 수정
 """판매자 기능: 상품 등록 탭 + 내 판매 관리 탭."""
 
 import tkinter as tk
@@ -78,8 +80,8 @@ class SellTab(ttk.Frame):
 
     def update_preview(self) -> None:
         try:
-            orig = int(self.vars["original_price"].get())
-            price = int(self.vars["price"].get())
+            orig = int(self.vars["original_price"].get().replace(",", ""))
+            price = int(self.vars["price"].get().replace(",", ""))
             self.preview.config(text=f"할인율 {round((1 - price / orig) * 100)}%" if orig > 0 else "")
         except ValueError:
             self.preview.config(text="")
