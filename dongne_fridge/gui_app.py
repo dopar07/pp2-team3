@@ -4,10 +4,12 @@
 # - 사용 목적  : tkinter 메인 윈도우(App) 및 공통 스타일 작성
 # - 프롬프트   : "ppt보고 만들어줘 파이썬으로 만드는것이 목표야"
 #                (팀프로젝트 요구서 PDF + 동네냉장고 아이디어 제공)
-# - 사용한 사람: 이찬민
+# - 사용한 사람: 이우성
 # - 날짜       : 2026-11-07
 # - 범위       : 이 파일 전체 (AI 생성 후 팀원 검토/수정 필요)
+# - 담당 팀원  : 이우성 (woosung881, PR #3)
 # ============================================================
+# 수정: 이찬민 (Claude Code 사용), 2026-11-30, 파일 끝에 남아 있던 테스트용 print("나는 재중이다") 삭제
 """App: 로그인 화면과 메인 화면을 전환하는 최상위 윈도우."""
 
 import tkinter as tk
@@ -73,6 +75,3 @@ class App(tk.Tk):
         from gui_main import MainFrame
         self.current_user = user
         self._switch(MainFrame(self, self))
-
-
-print("나는 재중이다")
