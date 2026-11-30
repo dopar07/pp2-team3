@@ -17,7 +17,7 @@ python main.py
 
 | 이름 | GitHub | 역할 | 담당 파일 |
 |---|---|---|---|
-| **이찬민** (팀장) | `dopar07` | 데이터·저장, GitHub 관리 | `models.py`, `storage.py`, `main.py` |
+| **이찬민** (팀장) | `dopar07` | 데이터·저장, GitHub 관리, 발표 | `models.py`, `storage.py`, `main.py` |
 | **이우성** | `woosung881` | 로그인·메인 화면 | `gui_app.py`, `gui_login.py`, `gui_main.py` |
 | **신재중** | `pcshin1272-sys` | 장터·위치 | `gui_market.py`, `location.py` |
 | **이서준** | `seojun5402` | 판매·지도·마이페이지 | `gui_sell.py`, `gui_map.py`, `gui_mypage.py` |
