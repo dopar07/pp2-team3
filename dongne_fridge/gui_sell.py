@@ -11,6 +11,7 @@
 # - 담당 팀원  : 이서준 (seojun5402, PR #4)
 # ============================================================
 # 수정: 이찬민 (Claude Code 사용), 2026-11-30, 할인율 미리보기가 쉼표 들어간 가격(5,000)도 계산하도록 수정
+# 수정: 이찬민 (Claude Code 사용), 2026-11-30, 소비기한이 지난 상품은 판매 재개할 수 없도록 막음
 """판매자 기능: 상품 등록 탭 + 내 판매 관리 탭."""
 
 import tkinter as tk
@@ -183,6 +184,9 @@ class MySalesTab(ttk.Frame):
         item = self.main.store.items[item_id]
         if item.status == "판매중":
             self.main.store.set_item_status(item_id, "판매중지")
+        elif item.status == "판매중지" and item.days_left() < 0:
+            messagebox.showinfo("내 판매 관리", "소비기한이 지난 상품은 다시 판매할 수 없습니다.", parent=self)
+            return
         elif item.status == "판매중지" and item.quantity > 0:
             self.main.store.set_item_status(item_id, "판매중")
         else:
