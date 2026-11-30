@@ -11,6 +11,7 @@
 # - 범위       : store.stats()와 orders_of_buyer() 결과가 카드·차트·표·refresh_all()에 반영되는 흐름 확인
 # - 담당 팀원  : 이서준 (seojun5402, PR #4)
 # ============================================================
+# 수정: 이찬민 (Claude Code 사용), 2026-11-30, CSV 저장 실패(엑셀에서 파일이 열려 있는 경우 등) 시 오류 안내창 표시
 """마이페이지 탭: 나의 절약·환경 기여도 + 주문 내역."""
 
 import tkinter as tk
@@ -118,5 +119,9 @@ class MyPageTab(ttk.Frame):
             filetypes=[("CSV 파일", "*.csv")])
         if not path:
             return
-        count = self.main.store.export_orders_csv(self.main.user.user_id, path)
+        try:
+            count = self.main.store.export_orders_csv(self.main.user.user_id, path)
+        except OSError as e:
+            messagebox.showerror("CSV 내보내기", f"파일을 저장하지 못했습니다.\n엑셀 등에서 열려 있으면 닫고 다시 시도하세요.\n({e})", parent=self)
+            return
         messagebox.showinfo("CSV 내보내기", f"{count}건을 저장했습니다.\n{path}", parent=self)
